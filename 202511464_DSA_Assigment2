@@ -1,0 +1,64 @@
+#include <iostream>
+#include <cctype>
+using namespace std;
+
+// a function I am creating to calculate average
+float ComputeAvg(int total) {
+return total / 3.0;
+}
+
+int main() {
+
+string sname;
+// an array to hold the marks of those three different subject a given student is gonna enter
+int marks[3];
+// naming tot, representing total
+int tot;
+// naming it avg representing avg; I like short names in my program
+float avg;
+string choice;
+
+do {
+// initialising tot with 0 to avoid undefined behaviours within the progam
+tot = 0;
+cout<<"\t\t\t===Student Result Management system=="<<endl;
+cout <<"\t\t\tEnter student name: ";
+cin >> sname;
+
+// using loop here to input marks, for many different students, repaeatedly at different times
+for (int i = 0; i < 3; i++) {
+cout <<"\t\t\tInput marks for subject " << i + 1 << ": ";
+cin >> marks[i];
+
+tot+= marks[i];
+}
+
+// Function call
+avg = ComputeAvg(tot);
+
+// all results as outputs
+cout <<"\t\t\tStudent Name: " << sname << endl;
+cout <<"\t\t\tTotal Marks: " << tot << endl;
+cout <<"\t\t\tAverage: " << avg << endl;
+
+// if condition to determine if the student passed or failed
+if (avg >= 50) {
+cout <<"\t\t\tThis student Passed" << endl;
+}
+else {
+cout <<"\t\t\tThis student failed" << endl;
+}
+
+
+cout << "\t\t\tWant to write marks for another student? [ Y or N please!] ";
+cin >> choice;
+
+for (int i = 0; i < choice.length(); i++) {
+    choice[i] = toupper(choice[i]);
+}
+
+
+} while (choice == "Y" || choice == "YES");
+
+return 0;
+}
